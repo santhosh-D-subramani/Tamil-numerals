@@ -15,12 +15,12 @@
   {
    "id": "in.santhosh.tamillockclock",
    "name": "Tamil Lock Clock",
-   "version": "1.1",
+   "version": "1.2",
    "author": "Santhosh",
    "description": "Lock screen time in traditional Tamil numerals, with size and position.",
    "section": "Lock Screen",
-   "file": "packages/in.santhosh.tamillockclock-1.1.json",
-   "sha256": "f170ad9377de583305cf19078706fbe82c47ca23be30b74a5f3cbc366bec058e"
+   "file": "packages/in.santhosh.tamillockclock-1.2.json",
+   "sha256": "5bc7f3e0b177de33ac226118441c0d59cb8b7e754afaeb0ee0d36ead6366de7b"
   }
  ]
 }
