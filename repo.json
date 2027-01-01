@@ -15,12 +15,12 @@
   {
    "id": "in.santhosh.tamilglobal",
    "name": "Tamil Numerals (SpringBoard)",
-   "version": "1.0",
+   "version": "1.1",
    "author": "Santhosh",
-   "description": "Traditional Tamil numerals across SpringBoard (times, dates, battery %, notifications, Control Center, widgets). Note: jinsb source tweaks cannot auto-inject into all third-party apps at once.",
+   "description": "All-in-one traditional Tamil numerals across SpringBoard (times, dates, battery %, notifications, Control Center) with lock screen clock size & position control. Note: Home/Lock Screen widgets (WidgetKit extensions) and third-party apps run out-of-process, so a SpringBoard-only jinsb tweak cannot modify them.",
    "section": "System",
-   "file": "packages/in.santhosh.tamilglobal-1.0.json",
-   "sha256": "8a513a48a4333d44812c13465cc9a87f285e2cd2e39ed65642e428474ff8a3b5"
+   "file": "packages/in.santhosh.tamilglobal-1.1.json",
+   "sha256": "91ea400a340c45df207abcbbedcf8a3420c45659763e42dccbb17dcf08c3bea3"
   },
   {
    "id": "in.santhosh.tamillockclock",
