@@ -1,0 +1,16 @@
+{
+ "name": "Tamil Numerals",
+ "description": "Traditional Tamil numbers for the status bar clock.",
+ "packages": [
+  {
+   "id": "in.santhosh.tamilclock",
+   "name": "Tamil Clock",
+   "version": "1.0",
+   "author": "Santhosh",
+   "description": "Status bar time in traditional Tamil numerals.",
+   "section": "Status Bar",
+   "file": "packages/in.santhosh.tamilclock-1.0.json",
+   "sha256": "5d698e3250b029ba7dd835c89710c029a56295073fb8cfaa8581d81dd8c45fb6"
+  }
+ ]
+}

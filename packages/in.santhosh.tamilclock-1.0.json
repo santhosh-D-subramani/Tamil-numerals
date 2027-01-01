@@ -1,0 +1,10 @@
+{
+ "id": "in.santhosh.tamilclock",
+ "name": "Tamil Clock",
+ "version": "1.0",
+ "author": "Santhosh",
+ "description": "Status bar time in traditional Tamil numerals.",
+ "section": "Status Bar",
+ "prefs": [],
+ "script": "// Tamil Clock: status bar time in traditional Tamil numerals (11 -> ௰௧).\nconst DIGITS = ['', '௧', '௨', '௩', '௪', '௫', '௬', '௭', '௮', '௯'];\n\n// 0..59 is all a clock needs\nfunction tamil(n) {\n  if (n === 0) return '௦';\n  const tens = Math.floor(n / 10);\n  return (tens > 1 ? DIGITS[tens] : '') + (tens ? '௰' : '') + DIGITS[n % 10];\n}\n\n// optional AM/PM words around H:MM, so speeds and percentages are left alone\nconst WORD = '[\\\\p{L}\\\\p{M}. \\\\u00a0\\\\u202f]{0,12}';\nconst CLOCK = new RegExp(`^(${WORD}?)(\\\\d{1,2})([:.])(\\\\d{2})(${WORD})$`, 'u');\n\nfunction convert(text) {\n  if (typeof text !== 'string') return text;\n  // iOS may already hand over ௧௧ style digits: turn them into 0-9 first\n  const plain = text.replace(/[௦-௯]/g, c => String(c.charCodeAt(0) - 0x0BE6));\n  const m = plain.match(CLOCK);\n  if (!m) return text;\n  const [, before, hh, sep, mm, after] = m;\n  const minutes = (mm[0] === '0' && mm[1] !== '0' ? '௦' : '') + tamil(Number(mm));\n  return before + tamil(Number(hh)) + sep + minutes + after;\n}\n\nhook('STUIStatusBarStringView', 'setText:', (self, orig, text) => {\n  orig(convert(text));\n});\n\n// convert the clock that is already on screen\nfor (const v of views('STUIStatusBarStringView')) v.setText_(v.text());\n"
+}
