@@ -1,0 +1,35 @@
+{
+ "id": "in.santhosh.tamillockclock",
+ "name": "Tamil Lock Clock",
+ "version": "1.0",
+ "author": "Santhosh",
+ "description": "Lock screen time in traditional Tamil numerals, with size and position.",
+ "section": "Lock Screen",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Size %",
+   "kind": "slider",
+   "default": 70,
+   "min": 30,
+   "max": 130,
+   "step": 5
+  },
+  {
+   "key": "offset",
+   "title": "Move up / down",
+   "kind": "slider",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 5
+  },
+  {
+   "key": "debug",
+   "title": "Log lock screen views",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// Tamil Lock Clock: traditional Tamil numerals and size control for the lock screen time.\nconst DIGITS = ['', '௧', '௨', '௩', '௪', '௫', '௬', '௭', '௮', '௯'];\n\n// 0..59 is all a clock needs\nfunction tamil(n) {\n  if (n === 0) return '௦';\n  const tens = Math.floor(n / 10);\n  return (tens > 1 ? DIGITS[tens] : '') + (tens ? '௰' : '') + DIGITS[n % 10];\n}\n\n// optional AM/PM words around H:MM, so speeds and percentages are left alone\nconst WORD = '[\\\\p{L}\\\\p{M}. \\\\u00a0\\\\u202f]{0,12}';\nconst CLOCK = new RegExp(`^(${WORD}?)(\\\\d{1,2})([:.])(\\\\d{2})(${WORD})$`, 'u');\n\nfunction convert(text) {\n  if (typeof text !== 'string') return text;\n  // iOS may already hand over ௧௧ style digits: turn them into 0-9 first\n  const plain = text.replace(/[௦-௯]/g, c => String(c.charCodeAt(0) - 0x0BE6));\n  const m = plain.match(CLOCK);\n  if (!m) return text;\n  const [, before, hh, sep, mm, after] = m;\n  const minutes = (mm[0] === '0' && mm[1] !== '0' ? '௦' : '') + tamil(Number(mm));\n  return before + tamil(Number(hh)) + sep + minutes + after;\n}\n\nconst can = (v, sel) => v.call('respondsToSelector:', sel);\n\n// every view under v, v included\nfunction tree(v, out = [], depth = 0) {\n  out.push({ v, depth });\n  if (depth < 6 && can(v, 'subviews')) for (const s of v.subviews()) tree(s, out, depth + 1);\n  return out;\n}\n\n// the time view of current iOS, else the older date-and-time container\nfunction roots() {\n  const modern = views('CSProminentTimeView');\n  return modern.length ? modern : views('SBFLockScreenDateView');\n}\n\nfunction apply() {\n  const s = Number(pref('size') ?? 70) / 100;\n  const dy = Number(pref('offset') ?? 0);\n  for (const root of roots()) {\n    root.setTransform_([s, 0, 0, s, 0, dy]);\n    for (const { v } of tree(root)) {\n      if (!can(v, 'text') || !can(v, 'setText:')) continue;\n      const old = v.text();\n      const text = convert(old);\n      if (text === old) continue;\n      if (can(v, 'setAdjustsFontSizeToFitWidth:')) v.setAdjustsFontSizeToFitWidth_(true);\n      v.setText_(text);\n    }\n  }\n}\n\nfunction dump() {\n  if (!pref('debug')) return;\n  for (const name of ['CSProminentTimeView', 'SBFLockScreenDateView']) {\n    const found = views(name);\n    log(name, 'found:', found.length);\n    for (const root of found)\n      for (const { v, depth } of tree(root))\n        log('  '.repeat(depth) + String(v), can(v, 'text') ? 'TEXT=' + v.text() : '');\n  }\n}\n\nfor (const name of ['CSProminentTimeView', 'SBFLockScreenDateView'])\n  hook(name, 'layoutSubviews', (self, orig) => { orig(); after(0, apply); });\n\nevery(1, apply);\nonPrefs(() => { apply(); dump(); });\nonSwitch(on => {\n  if (on) apply();\n  else for (const root of roots()) root.setTransform_([1, 0, 0, 1, 0, 0]);\n});\napply();\n"
+}

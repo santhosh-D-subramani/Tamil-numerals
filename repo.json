@@ -11,6 +11,16 @@
    "section": "Status Bar",
    "file": "packages/in.santhosh.tamilclock-1.0.json",
    "sha256": "5d698e3250b029ba7dd835c89710c029a56295073fb8cfaa8581d81dd8c45fb6"
+  },
+  {
+   "id": "in.santhosh.tamillockclock",
+   "name": "Tamil Lock Clock",
+   "version": "1.0",
+   "author": "Santhosh",
+   "description": "Lock screen time in traditional Tamil numerals, with size and position.",
+   "section": "Lock Screen",
+   "file": "packages/in.santhosh.tamillockclock-1.0.json",
+   "sha256": "8e56d56dbcd87e42eb000dfe46180969f9d91eda434788092888b68555165ff1"
   }
  ]
 }
