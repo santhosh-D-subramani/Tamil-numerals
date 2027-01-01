@@ -13,6 +13,16 @@
    "sha256": "5d698e3250b029ba7dd835c89710c029a56295073fb8cfaa8581d81dd8c45fb6"
   },
   {
+   "id": "in.santhosh.tamilglobal",
+   "name": "Tamil Numerals (SpringBoard)",
+   "version": "1.0",
+   "author": "Santhosh",
+   "description": "Traditional Tamil numerals across SpringBoard (times, dates, battery %, notifications, Control Center, widgets). Note: jinsb source tweaks cannot auto-inject into all third-party apps at once.",
+   "section": "System",
+   "file": "packages/in.santhosh.tamilglobal-1.0.json",
+   "sha256": "8a513a48a4333d44812c13465cc9a87f285e2cd2e39ed65642e428474ff8a3b5"
+  },
+  {
    "id": "in.santhosh.tamillockclock",
    "name": "Tamil Lock Clock",
    "version": "1.2",
