@@ -4,17 +4,6 @@
  "icon": "icon.jpg",
  "packages": [
   {
-   "id": "in.santhosh.tamilclock",
-   "name": "Tamil Clock",
-   "version": "1.0",
-   "author": "Santhosh",
-   "description": "Status bar time in traditional Tamil numerals.",
-   "section": "Status Bar",
-   "file": "packages/in.santhosh.tamilclock-1.0.json",
-   "sha256": "5d698e3250b029ba7dd835c89710c029a56295073fb8cfaa8581d81dd8c45fb6",
-   "icon": "icon.jpg"
-  },
-  {
    "id": "in.santhosh.tamilglobal",
    "name": "Tamil Numerals (SpringBoard)",
    "version": "1.2",
@@ -23,7 +12,7 @@
    "section": "System",
    "file": "packages/in.santhosh.tamilglobal-1.2.json",
    "sha256": "c58ed43ad45f558dec053c3d43ce6d88f8fb7210ae1f09a4ab19b6853b3ff644",
-   "icon": "icon.jpg"
+   "icon": "icons/in.santhosh.tamilglobal.jpg"
   },
   {
    "id": "in.santhosh.tamillockclock",
@@ -34,7 +23,7 @@
    "section": "Lock Screen",
    "file": "packages/in.santhosh.tamillockclock-1.2.json",
    "sha256": "5bc7f3e0b177de33ac226118441c0d59cb8b7e754afaeb0ee0d36ead6366de7b",
-   "icon": "icon.jpg"
+   "icon": "icons/in.santhosh.tamillockclock.jpg"
   }
  ]
 }
